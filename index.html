@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0f"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Budget">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="stylesheet" href="style.css">
+<title>Budget Tracker</title></head><body>
+<header><div><small>PERSONAL BUDGET</small><h1 id="monthTitle"></h1></div><button class="icon" id="settings">⚙️</button></header>
+<main>
+<section class="hero"><small>Available Balance</small><div id="balance" class="big">MVR 0.00</div><div class="twocol"><div><small>Income</small><b id="income">MVR 0.00</b></div><div><small>Spent</small><b id="spent">MVR 0.00</b></div></div></section>
+<section class="card"><div class="row"><div><b>Monthly Budget</b><small id="budgetLabel"></small></div><b id="budgetPct">0%</b></div><div class="bar"><i id="budgetBar"></i></div></section>
+<div class="section"><h2>Recent Transactions</h2><button id="seeAll">See all</button></div>
+<section id="recent"></section>
+</main>
+<nav><button class="nav active" data-page="home">⌂<small>Home</small></button><button class="nav" data-page="stats">◔<small>Stats</small></button><button class="add" id="add">+</button><button class="nav" data-page="budget">◫<small>Budget</small></button><button class="nav" data-page="settings">⚙<small>Settings</small></button></nav>
+
+<div class="modal" id="txModal"><div class="sheet"><button class="x" data-close="txModal">×</button><h2 id="txTitle">Add Transaction</h2>
+<form id="txForm"><input id="txId" type="hidden"><label>Amount<input id="amount" type="number" min=".01" step=".01" required placeholder="0.00"></label>
+<div class="seg"><button type="button" id="exp" class="sel">Expense</button><button type="button" id="inc">Income</button></div>
+<label>Category<select id="category"></select></label><label>Description<input id="desc" maxlength="80" placeholder="Lunch"></label>
+<label>Date<input id="date" type="date" required></label><label class="check"><input id="recurring" type="checkbox"> Repeat monthly</label>
+<button class="primary">Save transaction</button><button type="button" class="danger hidden" id="delete">Delete transaction</button></form></div></div>
+
+<div class="modal" id="settingsModal"><div class="sheet"><button class="x" data-close="settingsModal">×</button><h2>Settings</h2>
+<label>Monthly budget<input id="monthly" type="number" min="0" step=".01"></label><label>Currency<select id="currency"><option>MVR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label>
+<button class="secondary" id="theme">Toggle light/dark mode</button><button class="secondary" id="export">Export backup</button><label class="secondary file">Import backup<input id="import" type="file" accept=".json"></label>
+<button class="danger" id="clear">Clear all data</button></div></div>
+
+<div class="modal" id="pageModal"><div class="sheet"><button class="x" data-close="pageModal">×</button><div id="page"></div></div></div>
+<script src="app.js"></script></body></html>
